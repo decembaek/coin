@@ -1,6 +1,10 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+
+	"github.com/decembaek/coin/person"
+)
 
 // 3.1 Lecture 변수
 
@@ -58,28 +62,61 @@ import "fmt"
 // 3.4 Slices and Arrays
 // for range, for i roop
 // Go lang 에서는 길이가 정해져있음. 길이를 자유롭게 늘릴려면 []안에 숫자를 넣지 않음
+// func main() {
+// 	// foods := [3]string{"apple", "banana", "cherry"}
+// 	// for _, food := range foods {
+// 	// 	fmt.Println(food)
+// 	// }
+
+// 	// for i := 0; i < len(foods); i++ {
+// 	// 	fmt.Println(foods[i])
+// 	// }
+
+// 	// Slices
+// 	foods2 := []string{"apple", "banana", "cherry"}
+// 	for i := 0; i < len(foods2); i++ {
+// 		fmt.Println(foods2[i])
+// 	}
+
+// 	fmt.Printf("%v\n", foods2)
+
+// 	foods2 = append(foods2, "orange")
+// 	fmt.Printf("%v\n", foods2)
+
+// 	foodsNew := append(foods2, "orange", "pear", "pineapple")
+// 	fmt.Printf("%v\n", foodsNew)
+
+// }
+
+// 3.5 Pointer
+
+// type person struct {
+// 	name string
+// 	age int
+// }
+
+// func (p person) sayHello() {
+// 	fmt.Printf("Hello! My name is %s and I'm %d", p.name, p.age)
+// }
+
+// func (p person) sayKoreanHello() {
+// 	fmt.Printf("안녕하세요! 저는 %s이고, %d살 입니다.", p.name, p.age)
+// }
+
+// func main() {
+// 	baek := person{name: "baek", age: 26}
+// 	baek.name = "decembaek"
+// 	baek.sayHello()
+// 	baek.sayKoreanHello()
+// 	// fmt.Println(baek)
+// }
+
 func main() {
-	// foods := [3]string{"apple", "banana", "cherry"}
-	// for _, food := range foods {
-	// 	fmt.Println(food)
-	// }
+	baek := person.Person{}
+	baek.SetDetails("decembaek", 26)
+	fmt.Println("Main", baek)
 
-	// for i := 0; i < len(foods); i++ {
-	// 	fmt.Println(foods[i])
-	// }
-
-	// Slices
-	foods2 := []string{"apple", "banana", "cherry"}
-	for i := 0; i < len(foods2); i++ {
-		fmt.Println(foods2[i])
-	}
-
-	fmt.Printf("%v\n", foods2)
-
-	foods2 = append(foods2, "orange")
-	fmt.Printf("%v\n", foods2)
-
-	foodsNew := append(foods2, "orange", "pear", "pineapple")
-	fmt.Printf("%v\n", foodsNew)
-
+	baek2 := person.Person{}
+	baek2.SetDetails("decembaek2", 27)
+	fmt.Println("Main2", baek2)
 }
